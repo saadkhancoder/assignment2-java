@@ -11,5 +11,11 @@ void main() {
 
     // Start a new view and send a reference to the controller
     cc.frame = new CarView("CarSim 1.0", cc);
-    cc.startTimer();
+    CarEventHandler eventHandler = new CarEventHandler(cc.frame , cc);
+    eventHandler.registerEvents();
+    for (Car car: cc.cars){
+        cc.frame.drawPanel.addCar(car);
+    }
+    CarSimulation simulation = new CarSimulation(cc.frame, cc.cars);
+    simulation.startTimer();
 }
