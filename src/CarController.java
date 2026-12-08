@@ -141,4 +141,16 @@ public class CarController {
             }
         }
     }
+    void addCar() {
+        if (cars.size() < 10) {
+            cars.add(new Volvo240());
+        }
+        System.out.println("Number of cars: " + cars.size());
+    }
+    void removeCar() {
+        if (!cars.isEmpty()) {
+            cars.remove(cars.size() - 1);
+        }
+        System.out.println("Number of cars: " + cars.size());
+    }
 }

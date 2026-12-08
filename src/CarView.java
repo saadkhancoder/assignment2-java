@@ -38,6 +38,8 @@ public class CarView extends JFrame {
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
+    JButton addCarButton = new JButton("Add car");
+    JButton removeCarButton = new JButton("Remove car");
 
     // Constructor
     public CarView(String framename, CarController cc) {
@@ -78,6 +80,8 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+        controlPanel.add(addCarButton,6);
+        controlPanel.add(removeCarButton,7);
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -120,9 +124,18 @@ public class CarView extends JFrame {
         // This actionListener is for the Stop Engine button
         turboOnButton.addActionListener(e -> {
             carC.turboOn();
-        });// This actionListener is for the Stop Engine button
+        });
+        // This actionListener is for the Stop Engine button
         turboOffButton.addActionListener(e -> {
             carC.turboOff();
+        });
+        // Add car button
+        addCarButton.addActionListener(e -> {
+            carC.addCar();
+        });
+        // Remove car button
+        removeCarButton.addActionListener(e -> {
+            carC.removeCar();
         });
 
 
